@@ -32,10 +32,10 @@ td.n,th.n{text-align:right}tr.cl td.k{color:#2563eb;cursor:pointer}a.o{color:#25
 .up{color:#059669}.dn{color:#dc2626}
 #map{position:relative;width:100%;height:600px;background:#f8fafc;border-radius:14px;overflow:hidden}
 .t{position:absolute;overflow:hidden;border:1px solid #f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;cursor:pointer;padding:4px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.t:hover{outline:2px solid #111827;z-index:2}.t .nm{font-weight:700;text-transform:uppercase;line-height:1.1}.t .ct{opacity:.9}.t .pc{font-weight:700}
+.t:hover{outline:2px solid #111827;z-index:2}.t .nm{font-weight:700;text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere;max-width:100%}.t .ct{opacity:.9}.t .pc{font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .cd{border-radius:12px;padding:14px;color:#fff;cursor:pointer;min-height:104px}.cd:hover{outline:2px solid #111827}
-.cd .nm{font-weight:700;text-transform:uppercase;font-size:13px}.cd .ct{font-size:20px;font-weight:700;margin:6px 0 2px}
+.cd .nm{overflow-wrap:anywhere;font-weight:700;text-transform:uppercase;font-size:13px}.cd .ct{font-size:20px;font-weight:700;margin:6px 0 2px}
 @media(max-width:900px){.g{grid-template-columns:1fr}.k{grid-template-columns:repeat(2,1fr)}.sb{width:140px}}
 </style></head><body>
 <div class="sb"><h2>Internshala Intel</h2>
@@ -73,7 +73,7 @@ td.n,th.n{text-align:right}tr.cl td.k{color:#2563eb;cursor:pointer}a.o{color:#25
 <div class="sv" id="sv-table"><table><thead><tr><th class="n" style="width:50px">#</th><th id="th">Name</th><th class="n">Openings</th><th class="n">Previous</th><th class="n">Change</th><th class="n">Share</th></tr></thead><tbody id="rb"></tbody></table></div>
 <div class="sv" id="sv-cards"><div class="grid" id="gd"></div></div>
 <div class="sv" id="sv-list"><div class="note" id="etnote"></div><table><thead><tr><th>Role</th><th>Company</th><th>City</th><th>Type</th><th>Posted (IST)</th><th>Link</th></tr></thead><tbody id="etb"></tbody></table><p><button class="x" id="emore" onclick="elim+=500;elist()">Load 500 more</button></p></div>
-<div class="note">Openings = number of listings on Internshala (vacancies per listing are not in the sitemap). Posted time comes from the listing ID. Sitemap holds only live listings, so older periods look inflated: trust Change % most on 1D and 1W. Change % = openings in the selected period vs the previous period of the same length. Tile size = openings. Click a tile or name to see its listings.</div>
+<div class="note">Openings = number of listings on Internshala (vacancies per listing are not in the sitemap). Posted time comes from the listing ID. Sitemap holds only live listings, so older periods look inflated: trust Change % most on 1D and 1W. Change % = openings in the selected period vs the previous period of the same length. Tile size = openings. Blue = new (nothing in the previous period). Click a tile or name to see its listings.</div>
 </div>
 </div>
 <script>
@@ -128,7 +128,7 @@ function ex(){
  ['map','table','cards','list'].forEach(x=>$('sv-'+x).classList.toggle('on',x===evw));
  if(evw==='map')map();else if(evw==='table')etbl();else if(evw==='cards')cards();else elist();
 }
-function col(p){if(p===null||p===undefined)return'#9ca3af';const t=Math.min(Math.abs(p)/60,1);
+function col(p){if(p===null||p===undefined)return'#60a5fa';const t=Math.min(Math.abs(p)/60,1);
  const L=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const c=p>=0?L([110,231,183],[4,120,87]):L([252,165,165],[220,38,38]);return`rgb(${c})`}
 const fp=p=>p===null?'New':(p>0?'+':'')+p.toFixed(p>=100||p<=-100?0:1)+'%';
 function squarify(items,x,y,w,h){const out=[];const tot=items.reduce((s,i)=>s+i.v,0),sc=w*h/tot;items=items.map(i=>({...i,a:i.v*sc}));
@@ -139,11 +139,16 @@ function squarify(items,x,y,w,h){const out=[];const tot=items.reduce((s,i)=>s+i.
   if(w>=h){const rw=s/h;let yy=y;row.forEach(i=>{const hh=i.a/rw;out.push({...i,x,y:yy,w:rw,h:hh});yy+=hh});x+=rw;w-=rw}
   else{const rh=s/w;let xx=x;row.forEach(i=>{const ww=i.a/rh;out.push({...i,x:xx,y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}}
  return out}
+function fit(a,w,h){const nm=a.n.toUpperCase(),L=nm.length,lw=Math.max(...nm.split(/\s+/).map(x=>x.length));
+ for(const mode of [3,2,1]){for(let fs=26;fs>=9;fs--){const aw=w-12;if(lw*.74*fs>aw)continue;
+  const lines=Math.ceil(L*.74*fs/aw)+0;const need=lines*fs*1.15+(mode>=3?fs*.75*1.35:0)+(mode>=2?fs*.95*1.35:0)+8;
+  if(need<=h)return{fs,count:mode>=3,pct:mode>=2}}}
+ return null}
 function map(){const el=$('map'),W=el.clientWidth,H=el.clientHeight;const top=AGG.filter(a=>a.c>0).slice(0,60);
  if(!top.length){el.innerHTML='<div class="note" style="padding:20px">No openings in this period.</div>';return}
- el.innerHTML=squarify(top.map(a=>({v:a.c,a0:a})),0,0,W,H).map(t=>{const a=t.a0,m=Math.min(t.w,t.h),big=m>110,mid=m>60,fs=Math.max(9,Math.min(26,m/7));
+ el.innerHTML=squarify(top.map(a=>({v:a.c,a0:a})),0,0,W,H).map(t=>{const a=t.a0,f=fit(a,t.w,t.h);
   return`<div class="t" data-n="${esc(a.n)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${col(a.pct)}" title="${esc(a.n)}: ${a.c.toLocaleString()} openings (${fp(a.pct)})">`+
-  (mid?`<div class="nm" style="font-size:${fs}px">${esc(a.n)}</div>`:'')+(big?`<div class="ct" style="font-size:${fs*.75}px">${a.c.toLocaleString()} openings</div>`:'')+(mid?`<div class="pc" style="font-size:${fs*.95}px">${fp(a.pct)}</div>`:'')+`</div>`}).join('');
+  (f?`<div class="nm" style="font-size:${f.fs}px">${esc(a.n)}</div>`+(f.count?`<div class="ct" style="font-size:${f.fs*.75}px">${a.c.toLocaleString()} openings</div>`:'')+(f.pct?`<div class="pc" style="font-size:${f.fs*.95}px">${fp(a.pct)}</div>`:''):'')+`</div>`}).join('');
  el.querySelectorAll('.t').forEach(t=>t.onclick=()=>pick(t.dataset.n))}
 function etbl(){$('rb').innerHTML=AGG.slice(0,1000).map((a,i)=>`<tr class="cl"><td class="n">${i+1}</td><td class="k" data-n="${esc(a.n)}">${esc(a.n)}</td><td class="n">${a.c.toLocaleString()}</td><td class="n">${a.p.toLocaleString()}</td><td class="n ${a.pct>0?'up':a.pct<0?'dn':''}">${fp(a.pct)}</td><td class="n">${(a.c/(a.tot||1)*100).toFixed(1)}%</td></tr>`).join('');
  $('rb').querySelectorAll('td.k').forEach(t=>t.onclick=()=>pick(t.dataset.n))}
