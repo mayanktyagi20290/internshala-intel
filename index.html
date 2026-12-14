@@ -1,95 +1,110 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Internshala Listings Intel</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f8fafc;color:#111827;display:flex;min-height:100vh}
-.sb{width:190px;background:#0f172a;color:#cbd5e1;padding:16px 10px;flex-shrink:0}
-.sb h2{font-size:14px;color:#fff;margin:0 0 14px 8px}
-.sb a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:8px;font-size:13px;cursor:pointer;margin-bottom:3px}
-.sb a:hover{background:#1e293b}.sb a.on{background:#2563eb;color:#fff}.sb small{opacity:.7}
-.m{flex:1;padding:20px;min-width:0}
-h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:#6b7280;margin-bottom:14px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-select,input,button{padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;background:#fff}
-button{cursor:pointer;background:#2563eb;color:#fff;border:0}button.l{background:#fff;color:#2563eb;border:1px solid #bfdbfe;padding:4px 10px;font-size:12px}
-.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.c{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
-.k .c b{display:block;font-size:22px;color:#2563eb}.k .c span{font-size:11px;color:#6b7280;text-transform:uppercase}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600}
-.cv{position:relative;height:330px}
-table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:12px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#f1f5f9}
-td.n,th.n{text-align:right}tr.cl td:nth-child(2){color:#2563eb;cursor:pointer}
-a.o{color:#2563eb;text-decoration:none}.v{display:none}.v.on{display:block}
-.note{font-size:11px;color:#6b7280;margin:6px 0 10px}
-@media(max-width:900px){.g{grid-template-columns:1fr}.k{grid-template-columns:repeat(2,1fr)}.sb{width:140px}}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#050505;color:#e5e7eb;padding:14px 18px}
+h1{font-size:18px;margin:0 0 2px;color:#fff}.sub{font-size:12px;color:#9ca3af;margin-bottom:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:flex;gap:2px;background:#0b0b0b;border:1px solid #1f2937;border-radius:12px;padding:5px}
+.seg button{background:none;border:1px solid transparent;color:#9ca3af;padding:8px 16px;border-radius:9px;font-size:14px;cursor:pointer}
+.seg button.on{background:#0f2a1f;border-color:#14532d;color:#4ade80}
+select,input.s,button.x{background:#0b0b0b;color:#e5e7eb;border:1px solid #1f2937;border-radius:9px;padding:9px 12px;font-size:13px}
+button.x{cursor:pointer}input.s{min-width:220px}
+.stats{font-size:13px;color:#d1d5db;margin:4px 0 10px;display:flex;gap:26px}.stats b{font-size:18px;margin-left:6px}
+.up{color:#4ade80}.dn{color:#f87171}
+#map{position:relative;width:100%;height:600px;background:#050505;border-radius:14px;overflow:hidden}
+.t{position:absolute;overflow:hidden;border:1px solid #050505;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;cursor:pointer;padding:4px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.t:hover{outline:2px solid #fff;z-index:2}
+.t .nm{font-weight:700;text-transform:uppercase;line-height:1.1}.t .ct{opacity:.9}.t .pc{font-weight:700}
+.v{display:none}.v.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#0b0b0b;border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid #161616;text-align:left}th{background:#111827;color:#9ca3af;font-weight:600}
+td.n,th.n{text-align:right}tr.cl td.k{color:#60a5fa;cursor:pointer}
+a.o{color:#60a5fa;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cd{border-radius:12px;padding:14px;color:#fff;cursor:pointer;min-height:104px}.cd:hover{outline:2px solid #fff}
+.cd .nm{font-weight:700;text-transform:uppercase;font-size:13px}.cd .ct{font-size:20px;font-weight:700;margin:6px 0 2px}
+.note{font-size:11px;color:#6b7280;margin:8px 0}
 </style></head><body>
-<div class="sb"><h2>Internshala Intel</h2>
-<a data-v="ov" class="on">Overview</a><a data-v="tbl">Listings table <small id="n0"></small></a>
-<a data-v="city">All cities <small id="n1"></small></a><a data-v="role">All roles <small id="n2"></small></a><a data-v="company">All companies <small id="n3"></small></a></div>
-<div class="m">
 <h1>Internshala Listings Intel</h1>
 <div class="sub" id="meta">Loading...</div>
-<div class="bar">
-<select id="type"><option value="">All types</option><option value="internship">Internships</option><option value="job">Jobs</option></select>
-<select id="days"><option value="0">All time</option><option value="1">Last 24h</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
-<input id="q" placeholder="Search role / company / city" style="min-width:240px">
-<button onclick="csv()">Export CSV</button></div>
-
-<div class="v on" id="v-ov">
-<div class="k"><div class="c"><b id="k1">-</b><span>Openings (listings)</span></div><div class="c"><b id="k2">-</b><span>Companies</span></div><div class="c"><b id="k3">-</b><span>Cities</span></div><div class="c"><b id="k4">-</b><span>Part-time %</span></div></div>
-<div class="g">
-<div class="c"><div class="ch">Top cities <button class="l" onclick="go('city')">More →</button></div><div class="cv"><canvas id="ch1"></canvas></div></div>
-<div class="c"><div class="ch">Top roles <button class="l" onclick="go('role')">More →</button></div><div class="cv"><canvas id="ch2"></canvas></div></div>
-<div class="c"><div class="ch">Top companies <button class="l" onclick="go('company')">More →</button></div><div class="cv"><canvas id="ch3"></canvas></div></div>
-</div></div>
-
-<div class="v" id="v-tbl"><div class="note" id="tnote"></div>
-<table><thead><tr><th>Role</th><th>Company</th><th>City</th><th>Type</th><th>Updated</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table>
-<p><button id="more" onclick="lim+=500;table()">Load 500 more</button></p></div>
-
-<div class="v" id="v-rank"><div class="ch"><span id="rt"></span><input id="rq" placeholder="Search in this list" oninput="rank()"></div>
-<div class="note">Openings = number of listings on Internshala (vacancy count per listing is not in the sitemap). Click a name to see its listings.</div>
-<table><thead><tr><th class="n" style="width:50px">#</th><th id="rh">Name</th><th class="n">Openings</th><th class="n">Share</th></tr></thead><tbody id="rb"></tbody></table></div>
+<div class="row">
+ <div class="seg" id="dim"><button data-d="city" class="on">Cities</button><button data-d="role">Roles</button><button data-d="company">Companies</button></div>
+ <div class="seg" id="rng"><button data-r="1">1D</button><button data-r="7" class="on">1W</button><button data-r="30">1M</button><button data-r="90">3M</button><button data-r="180">6M</button><button data-r="ytd">YTD</button><button data-r="365">1Y</button><button data-r="0">All</button></div>
+ <select id="type" class="x"><option value="">All types</option><option value="internship">Internships</option><option value="job">Jobs</option></select>
+ <input id="q" class="s" placeholder="Search role / company / city">
+ <button class="x" onclick="csv()">Export CSV</button>
+ <div class="seg" id="vw" style="margin-left:auto"><button data-v="map" class="on">Map</button><button data-v="table">Table</button><button data-v="cards">Cards</button><button data-v="list">Listings</button></div>
 </div>
+<div class="stats"><span id="sl">CITIES:<b id="s1">-</b></span><span>GROWING:<b class="up" id="s2">-</b></span><span>DECLINING:<b class="dn" id="s3">-</b></span><span>OPENINGS IN PERIOD:<b id="s4">-</b></span></div>
+<div class="v on" id="v-map"><div id="map"></div></div>
+<div class="v" id="v-table"><table><thead><tr><th class="n" style="width:50px">#</th><th id="th">Name</th><th class="n">Openings</th><th class="n">Previous</th><th class="n">Change</th><th class="n">Share</th></tr></thead><tbody id="rb"></tbody></table></div>
+<div class="v" id="v-cards"><div class="grid" id="gd"></div></div>
+<div class="v" id="v-list"><div class="note" id="tnote"></div><table><thead><tr><th>Role</th><th>Company</th><th>City</th><th>Type</th><th>Posted (IST)</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table><p><button class="x" id="more" onclick="lim+=500;list()">Load 500 more</button></p></div>
+<div class="note">Openings = number of listings on Internshala (vacancies per listing are not in the sitemap). Posted date comes from the listing ID. Sitemap holds only live listings, so older periods look inflated: trust Change % most on 1D and 1W. Change % = openings in the selected period vs the previous period of the same length. Tile size = openings. Click a tile or name to see its listings.</div>
 <script>
-let ALL=[],VIEW=[],charts=[],cur='ov',lim=500;
-const F={city:'city',role:'role',company:'company'},T={city:'Cities',role:'Roles',company:'Companies'};
-fetch('data/internshala.json').then(r=>r.json()).then(d=>{ALL=d.rows;meta.textContent='Data as of '+d.generated.slice(0,16).replace('T',' ')+' UTC · '+d.count.toLocaleString()+' listings from Internshala sitemaps';
-['type','days','q'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{lim=500;run()}));
-document.querySelectorAll('.sb a').forEach(a=>a.onclick=()=>go(a.dataset.v));run()}).catch(()=>{meta.textContent='data/internshala.json not found. Run the "Internshala sitemap sync" Action first.'});
-function go(v){cur=v;document.querySelectorAll('.sb a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- ['ov','tbl','rank'].forEach(x=>document.getElementById('v-'+x).classList.remove('on'));
- document.getElementById('v-'+(F[v]?'rank':v)).classList.add('on');if(F[v]){rq.value='';rank()}scrollTo(0,0)}
-function counts(f){const m={};VIEW.forEach(r=>{const k=r[f]||'(unknown)';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+let ALL=[],ROWS=[],dim='city',rng=7,vw='map',lim=500,NOW=Date.now(),AGG=[];
+const DL={city:'Cities',role:'Roles',company:'Companies'};
+const $=id=>document.getElementById(id);
+fetch('data/internshala.json').then(r=>r.json()).then(d=>{NOW=new Date(d.generated).getTime();
+ ALL=d.rows.map(r=>{const ts=r.id&&+r.id>1e9&&+r.id<2e9?+r.id*1000:new Date(r.lastmod).getTime();r.ts=ts;return r});
+ $('meta').textContent='Data as of '+d.generated.slice(0,16).replace('T',' ')+' UTC · '+d.count.toLocaleString()+' listings from Internshala sitemaps';
+ document.querySelectorAll('#dim button').forEach(b=>b.onclick=()=>{dim=b.dataset.d;on('dim',b);run()});
+ document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{rng=b.dataset.r==='ytd'?'ytd':+b.dataset.r;on('rng',b);run()});
+ document.querySelectorAll('#vw button').forEach(b=>b.onclick=()=>{vw=b.dataset.v;on('vw',b);show()});
+ ['type','q'].forEach(i=>$(i).addEventListener('input',()=>{lim=500;run()}));run()})
+ .catch(e=>{$('meta').textContent='data/internshala.json not found or invalid. Run the "Internshala sitemap sync" Action first.'});
+function on(g,b){document.querySelectorAll('#'+g+' button').forEach(x=>x.classList.toggle('on',x===b))}
+function win(){const D=864e5;let R;if(rng==='ytd')R=NOW-new Date(new Date(NOW).getFullYear(),0,1).getTime();else R=rng?rng*D:0;return R}
 function run(){
- const t=type.value,d=+days.value,s=q.value.toLowerCase(),cut=d?Date.now()-d*864e5:0;
- VIEW=ALL.filter(r=>(!t||r.type===t)&&(!cut||new Date(r.lastmod)>=cut)&&(!s||(r.role+' '+r.company+' '+r.city).toLowerCase().includes(s)));
- VIEW.sort((a,b)=>b.lastmod.localeCompare(a.lastmod));
- const nc=counts('city').length,nr=counts('role').length,nm=counts('company').length;
- k1.textContent=VIEW.length.toLocaleString();k2.textContent=nm.toLocaleString();k3.textContent=nc.toLocaleString();
- k4.textContent=VIEW.length?Math.round(VIEW.filter(r=>r.part_time).length/VIEW.length*100)+'%':'0%';
- n0.textContent=VIEW.length.toLocaleString();n1.textContent=nc;n2.textContent=nr;n3.textContent=nm;
- charts.forEach(c=>c.destroy());charts=[];
- [['ch1','city'],['ch2','role'],['ch3','company']].forEach(([id,f])=>{const x=counts(f).slice(0,10);
-  charts.push(new Chart(document.getElementById(id),{type:'bar',data:{labels:x.map(a=>a[0]),datasets:[{label:'Openings',data:x.map(a=>a[1]),backgroundColor:'#2563eb'}]},
-  options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{autoSkip:false,font:{size:10},callback:function(v){const l=this.getLabelForValue(v);return l.length>26?l.slice(0,25)+'…':l}}}}}}))});
- table();if(F[cur])rank();
+ const t=$('type').value,s=$('q').value.toLowerCase();
+ ROWS=ALL.filter(r=>(!t||r.type===t)&&(!s||(r.role+' '+r.company+' '+r.city).toLowerCase().includes(s)));
+ const R=win(),m={};let total=0;
+ ROWS.forEach(r=>{const k=r[dim]||'(unknown)';const a=m[k]||(m[k]={n:k,c:0,p:0});
+  if(!R){a.c++;total++}else if(r.ts>NOW-R&&r.ts<=NOW){a.c++;total++}else if(r.ts>NOW-2*R&&r.ts<=NOW-R)a.p++});
+ AGG=Object.values(m).filter(a=>a.c>0||a.p>0).map(a=>{a.pct=!R?null:(a.p?(a.c-a.p)/a.p*100:(a.c?null:-100));a.tot=total;return a}).sort((a,b)=>b.c-a.c);
+ const sz=AGG.filter(a=>a.c>0);
+ $('sl').firstChild.textContent=DL[dim].toUpperCase()+':';$('s1').textContent=sz.length.toLocaleString();
+ $('s2').textContent=sz.filter(a=>a.pct>0).length;$('s3').textContent=sz.filter(a=>a.pct!==null&&a.pct<0).length;$('s4').textContent=total.toLocaleString();
+ $('th').textContent=DL[dim].slice(0,-1).replace('ie','y');
+ show();
 }
-function table(){
- tnote.textContent='Showing '+Math.min(lim,VIEW.length).toLocaleString()+' of '+VIEW.length.toLocaleString()+' openings';
- tb.innerHTML=VIEW.slice(0,lim).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${r.lastmod.slice(0,10)}</td><td><a class="o" href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
- more.style.display=VIEW.length>lim?'':'none';
+function show(){
+ ['map','table','cards','list'].forEach(x=>$('v-'+x).classList.toggle('on',x===vw));
+ if(vw==='map')map();else if(vw==='table')tbl();else if(vw==='cards')cards();else list();
 }
-function rank(){
- const f=F[cur];if(!f)return;const s=rq.value.toLowerCase();
- const all=counts(f),tot=VIEW.length||1,list=all.filter(a=>!s||a[0].toLowerCase().includes(s));
- rt.textContent=T[cur]+' by openings ('+list.length.toLocaleString()+')';rh.textContent=T[cur].slice(0,-1).replace('ie','y');
- rb.innerHTML=list.slice(0,1000).map((a,i)=>`<tr class="cl"><td class="n">${i+1}</td><td data-k="${esc(a[0])}">${esc(a[0])}</td><td class="n">${a[1].toLocaleString()}</td><td class="n">${(a[1]/tot*100).toFixed(1)}%</td></tr>`).join('');
- rb.querySelectorAll('td[data-k]').forEach(td=>td.onclick=()=>{q.value=td.dataset.k==='(unknown)'?'':td.dataset.k;lim=500;run();go('tbl')});
-}
+function col(p){if(p===null||p===undefined)return'#4b5563';const t=Math.min(Math.abs(p)/60,1);
+ const L=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+ const c=p>=0?L([110,231,183],[4,120,87]):L([252,165,165],[220,38,38]);return`rgb(${c})`}
+const fp=p=>p===null?'New':(p>0?'+':'')+p.toFixed(p>=100||p<=-100?0:1)+'%';
+function squarify(items,x,y,w,h){const out=[];let tot=items.reduce((s,i)=>s+i.v,0);const sc=w*h/tot;items=items.map(i=>({...i,a:i.v*sc}));
+ function worst(row,side){const s=row.reduce((a,i)=>a+i.a,0);const mx=Math.max(...row.map(i=>i.a)),mn=Math.min(...row.map(i=>i.a));return Math.max(side*side*mx/(s*s),s*s/(side*side*mn))}
+ while(items.length){const side=Math.min(w,h);let row=[items.shift()];
+  while(items.length){const nx=[...row,items[0]];if(worst(nx,side)<=worst(row,side))row.push(items.shift());else break}
+  const s=row.reduce((a,i)=>a+i.a,0);
+  if(w>=h){const rw=s/h;let yy=y;row.forEach(i=>{const hh=i.a/rw;out.push({...i,x,y:yy,w:rw,h:hh});yy+=hh});x+=rw;w-=rw}
+  else{const rh=s/w;let xx=x;row.forEach(i=>{const ww=i.a/rh;out.push({...i,x:xx,y:y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}}
+ return out}
+function map(){const el=$('map'),W=el.clientWidth,H=el.clientHeight;const top=AGG.filter(a=>a.c>0).slice(0,60);
+ if(!top.length){el.innerHTML='<div class="note" style="padding:20px">No openings in this period.</div>';return}
+ const tiles=squarify(top.map(a=>({v:a.c,a0:a})),0,0,W,H);
+ el.innerHTML=tiles.map(t=>{const a=t.a0,m=Math.min(t.w,t.h),big=m>110,mid=m>60;
+  const fs=Math.max(9,Math.min(26,m/7));
+  return`<div class="t" data-n="${esc(a.n)}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${col(a.pct)}" title="${esc(a.n)}: ${a.c.toLocaleString()} openings (${fp(a.pct)})">`+
+  (mid?`<div class="nm" style="font-size:${fs}px">${esc(a.n)}</div>`:'')+(big?`<div class="ct" style="font-size:${fs*.75}px">${a.c.toLocaleString()} openings</div>`:'')+(mid?`<div class="pc" style="font-size:${fs*.95}px">${fp(a.pct)}</div>`:'')+`</div>`}).join('');
+ el.querySelectorAll('.t').forEach(t=>t.onclick=()=>pick(t.dataset.n))}
+function tbl(){$('rb').innerHTML=AGG.slice(0,1000).map((a,i)=>`<tr class="cl"><td class="n">${i+1}</td><td class="k" data-n="${esc(a.n)}">${esc(a.n)}</td><td class="n">${a.c.toLocaleString()}</td><td class="n">${a.p.toLocaleString()}</td><td class="n ${a.pct>0?'up':a.pct<0?'dn':''}">${fp(a.pct)}</td><td class="n">${(a.c/(a.tot||1)*100).toFixed(1)}%</td></tr>`).join('');
+ $('rb').querySelectorAll('td.k').forEach(t=>t.onclick=()=>pick(t.dataset.n))}
+function cards(){$('gd').innerHTML=AGG.filter(a=>a.c>0).slice(0,120).map(a=>`<div class="cd" data-n="${esc(a.n)}" style="background:${col(a.pct)}"><div class="nm">${esc(a.n)}</div><div class="ct">${a.c.toLocaleString()}</div><div>${fp(a.pct)} · ${(a.c/(a.tot||1)*100).toFixed(1)}% share</div></div>`).join('');
+ $('gd').querySelectorAll('.cd').forEach(t=>t.onclick=()=>pick(t.dataset.n))}
+function pick(n){$('q').value=n==='(unknown)'?'':n;lim=500;vw='list';on('vw',document.querySelector('#vw button[data-v=list]'));run()}
+function list(){const R=win();let rows=ROWS;if(R)rows=rows.filter(r=>r.ts>NOW-R);rows=rows.slice().sort((a,b)=>b.ts-a.ts);window.CUR=rows;
+ $('tnote').textContent='Showing '+Math.min(lim,rows.length).toLocaleString()+' of '+rows.length.toLocaleString()+' openings in the selected period';
+ $('tb').innerHTML=rows.slice(0,lim).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${new Date(r.ts).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})}</td><td><a class="o" href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
+ $('more').style.display=rows.length>lim?'':'none'}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function csv(){const h=['role','company','city','type','part_time','lastmod','url'];const l=[h.join(',')].concat(VIEW.map(r=>h.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='internshala_listings.csv';a.click()}
+function csv(){const R=win();let rows=ROWS;if(R)rows=rows.filter(r=>r.ts>NOW-R);const h=['role','company','city','type','part_time','lastmod','url'];
+ const l=[h.join(',')].concat(rows.map(r=>h.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='internshala_listings.csv';a.click()}
+addEventListener('resize',()=>{if(vw==='map')map()});
 </script></body></html>
