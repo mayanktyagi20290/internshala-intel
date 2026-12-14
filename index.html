@@ -186,7 +186,7 @@ function leads(){
  const L=Object.values(by).filter(c=>c.first>NOW-W&&c.cnt>0).sort((a,b)=>b.cnt-a.cnt);
  $('l1').textContent=L.length.toLocaleString();$('l2').textContent=L.reduce((s,c)=>s+c.cnt,0).toLocaleString();
  EXP={name:'new_recruiters.csv',head:['company','openings','cities','roles','first_listing_ist'],rows:L.map(c=>[c.n,c.cnt,topk(c.ci,5).join(' | '),topk(c.ro,5).join(' | '),IST(c.first)])};
- $('lb').innerHTML=L.slice(0,llim).map((c,i)=>{const q=encodeURIComponent(c.n);return`<tr><td class="n">${i+1}</td><td>${esc(c.n)}</td><td class="n">${c.cnt}</td><td>${esc(topk(c.ci,3).join(', '))}</td><td>${esc(topk(c.ro,3).join(', '))}</td><td>${IST(c.first)}</td><td><a class="o" target="_blank" rel="nofollow noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:unstop.com "'+c.n+'"')}">Unstop</a> · <a class="o" target="_blank" rel="nofollow noopener" href="https://www.linkedin.com/search/results/companies/?keywords=${q}">LinkedIn</a></td></tr>`}).join('');
+ $('lb').innerHTML=L.slice(0,llim).map((c,i)=>{const q=encodeURIComponent(c.n);return`<tr><td class="n">${i+1}</td><td>${esc(c.n)}</td><td class="n">${c.cnt}</td><td>${esc(topk(c.ci,3).join(', '))}</td><td>${esc(topk(c.ro,3).join(', '))}</td><td>${IST(c.first)}</td><td><a class="o" target="_blank" rel="nofollow noopener" href="https://www.linkedin.com/search/results/companies/?keywords=${q}">LinkedIn</a></td></tr>`}).join('');
  $('lmore').style.display=L.length>llim?'':'none'}
 function gaps(){
  const f=$('gq').value.toLowerCase(),t=$('gt').value,k=$('gc').value,m={};
