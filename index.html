@@ -40,7 +40,9 @@ td.n,th.n{text-align:right}tr.cl td.k{color:#2563eb;cursor:pointer}a.o{color:#25
 </style></head><body>
 <div class="sb"><h2>Internshala Intel</h2>
 <a data-v="ov" class="on">Overview</a><a data-v="tbl">Listings table <small id="n0"></small></a>
-<a data-v="city">All cities <small id="n1"></small></a><a data-v="role">All roles <small id="n2"></small></a><a data-v="company">All companies <small id="n3"></small></a></div>
+<a data-v="city">All cities <small id="n1"></small></a><a data-v="role">All roles <small id="n2"></small></a><a data-v="company">All companies <small id="n3"></small></a>
+<div style="font-size:10px;text-transform:uppercase;opacity:.5;margin:14px 10px 6px">Intelligence</div>
+<a data-v="leads">New recruiters (leads)</a><a data-v="gaps">Role × City SEO gaps</a></div>
 <div class="m">
 <h1>Internshala Listings Intel</h1>
 <div class="sub" id="meta">Loading...</div>
@@ -62,6 +64,18 @@ td.n,th.n{text-align:right}tr.cl td.k{color:#2563eb;cursor:pointer}a.o{color:#25
 <table><thead><tr><th>Role</th><th>Company</th><th>City</th><th>Type</th><th>Updated</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table>
 <p><button class="x" id="more" onclick="lim+=500;table()">Load 500 more</button></p></div>
 
+<div class="v" id="v-leads">
+<div class="row"><div class="seg" id="lw"><button data-w="7" class="on">Last 7 days</button><button data-w="3">3 days</button><button data-w="1">24h</button><button data-w="30">30 days</button></div></div>
+<div class="stats"><span>NEW RECRUITERS:<b id="l1">-</b></span><span>THEIR OPENINGS:<b id="l2">-</b></span></div>
+<div class="note">New recruiter = company whose earliest listing in the sitemap was posted in the selected window. The sitemap only shows live listings, so a company with only expired older listings can appear here as new. Use the Google / LinkedIn links to check the company, then pass the lead to the employers team.</div>
+<table><thead><tr><th class="n" style="width:40px">#</th><th>Company</th><th class="n">Openings</th><th>Cities</th><th>Roles</th><th>First listing (IST)</th><th>Check</th></tr></thead><tbody id="lb"></tbody></table>
+<p><button class="x" id="lmore" onclick="llim+=100;leads()">Load 100 more</button></p></div>
+<div class="v" id="v-gaps">
+<div class="row"><input id="gq" class="s" placeholder="Filter keyword (e.g. marketing, pune)" style="min-width:260px"><select id="gt"><option value="">All types</option><option value="internship">Internships</option><option value="job">Jobs</option></select><select id="gc"><option value="">All locations</option><option value="city">Cities only</option><option value="wfh">Work from home only</option></select></div>
+<div class="stats"><span>KEYWORD IDEAS:<b id="g1">-</b></span></div>
+<div class="note">Each row is a role + location combination with live openings on Internshala, written as a search keyword. More openings = bigger demand. Match these with your GSC queries and Unstop pages to find missing programmatic pages. "Multiple locations" and unknown cities are skipped.</div>
+<table><thead><tr><th class="n" style="width:40px">#</th><th>Keyword idea</th><th class="n">Openings</th><th>Type</th><th>Role</th><th>Location</th></tr></thead><tbody id="gb"></tbody></table>
+<p><button class="x" id="gmore" onclick="glim+=200;gaps()">Load 200 more</button></p></div>
 <div class="v" id="v-ex">
 <div class="row">
  <div class="seg" id="dim"><button data-d="city" class="on">Cities</button><button data-d="role">Roles</button><button data-d="company">Companies</button></div>
@@ -88,19 +102,21 @@ fetch('data/internshala.json').then(r=>r.json()).then(d=>{NOW=new Date(d.generat
  document.querySelectorAll('#dim button').forEach(b=>b.onclick=()=>go(b.dataset.d));
  document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{rng=b.dataset.r==='ytd'?'ytd':+b.dataset.r;on('rng',b);run()});
  document.querySelectorAll('#evw button').forEach(b=>b.onclick=()=>{evw=b.dataset.v;on('evw',b);run()});
+ document.querySelectorAll('#lw button').forEach(b=>b.onclick=()=>{lwin=+b.dataset.w;llim=100;on('lw',b);run()});
+ ['gq','gt','gc'].forEach(i=>$(i).addEventListener('input',()=>{glim=200;run()}));
  run()}).catch(e=>{$('meta').textContent='data/internshala.json not found or invalid. Run the "Internshala sitemap sync" Action first.'});
 function on(g,b){document.querySelectorAll('#'+g+' button').forEach(x=>x.classList.toggle('on',x===b))}
 function go(v){nav=v;if(DL[v]){dim=v;cur='ex';on('dim',document.querySelector('#dim button[data-d='+v+']'))}else cur=v;
  document.querySelectorAll('.sb a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- ['ov','tbl','ex'].forEach(x=>$('v-'+x).classList.toggle('on',x===cur));
- $('days').style.display=cur==='ex'?'none':'';scrollTo(0,0);run()}
+ ['ov','tbl','ex','leads','gaps'].forEach(x=>$('v-'+x).classList.toggle('on',x===cur));
+ $('days').style.display=(cur==='ov'||cur==='tbl')?'':'none';scrollTo(0,0);run()}
 function counts(rows,f){const m={};rows.forEach(r=>{const k=r[f]||'(unknown)';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function run(){
  const t=$('type').value,s=$('q').value.toLowerCase(),d=+$('days').value,cut=d?Date.now()-d*864e5:0;
  ROWS=ALL.filter(r=>(!t||r.type===t)&&(!s||(r.role+' '+r.company+' '+r.city).toLowerCase().includes(s)));
  VIEW=ROWS.filter(r=>!cut||new Date(r.lastmod)>=cut).sort((a,b)=>b.lastmod.localeCompare(a.lastmod));
  $('n0').textContent=VIEW.length.toLocaleString();$('n1').textContent=counts(VIEW,'city').length;$('n2').textContent=counts(VIEW,'role').length;$('n3').textContent=counts(VIEW,'company').length;
- if(cur==='ov')ov();else if(cur==='tbl')table();else ex();
+ if(cur==='ov')ov();else if(cur==='tbl')table();else if(cur==='leads')leads();else if(cur==='gaps')gaps();else ex();
 }
 function ov(){
  $('k1').textContent=VIEW.length.toLocaleString();$('k2').textContent=counts(VIEW,'company').length.toLocaleString();$('k3').textContent=counts(VIEW,'city').length.toLocaleString();
@@ -159,8 +175,32 @@ function elist(){const R=win();let rows=ROWS;if(R)rows=rows.filter(r=>r.ts>NOW-R
  $('etnote').textContent='Showing '+Math.min(elim,rows.length).toLocaleString()+' of '+rows.length.toLocaleString()+' openings in the selected period';
  $('etb').innerHTML=rows.slice(0,elim).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${new Date(r.ts).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})}</td><td><a class="o" href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
  $('emore').style.display=rows.length>elim?'':'none'}
+let llim=100,glim=200,lwin=7,EXP=null;
+const IST=t=>new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+function dl(name,head,rows){const l=[head.join(',')].concat(rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+function topk(m,n){return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n).map(a=>a[0])}
+function leads(){
+ const W=lwin*864e5,by={};
+ ROWS.forEach(r=>{if(!r.company)return;const c=by[r.company]||(by[r.company]={n:r.company,first:Infinity,cnt:0,ci:{},ro:{}});if(r.ts<c.first)c.first=r.ts;
+  if(r.ts>NOW-W){c.cnt++;c.ci[r.city||'(unknown)']=(c.ci[r.city||'(unknown)']||0)+1;c.ro[r.role]=(c.ro[r.role]||0)+1}});
+ const L=Object.values(by).filter(c=>c.first>NOW-W&&c.cnt>0).sort((a,b)=>b.cnt-a.cnt);
+ $('l1').textContent=L.length.toLocaleString();$('l2').textContent=L.reduce((s,c)=>s+c.cnt,0).toLocaleString();
+ EXP={name:'new_recruiters.csv',head:['company','openings','cities','roles','first_listing_ist'],rows:L.map(c=>[c.n,c.cnt,topk(c.ci,5).join(' | '),topk(c.ro,5).join(' | '),IST(c.first)])};
+ $('lb').innerHTML=L.slice(0,llim).map((c,i)=>{const q=encodeURIComponent(c.n);return`<tr><td class="n">${i+1}</td><td>${esc(c.n)}</td><td class="n">${c.cnt}</td><td>${esc(topk(c.ci,3).join(', '))}</td><td>${esc(topk(c.ro,3).join(', '))}</td><td>${IST(c.first)}</td><td><a class="o" target="_blank" rel="nofollow noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:unstop.com "'+c.n+'"')}">Unstop</a> · <a class="o" target="_blank" rel="nofollow noopener" href="https://www.linkedin.com/search/results/companies/?keywords=${q}">LinkedIn</a></td></tr>`}).join('');
+ $('lmore').style.display=L.length>llim?'':'none'}
+function gaps(){
+ const f=$('gq').value.toLowerCase(),t=$('gt').value,k=$('gc').value,m={};
+ ROWS.forEach(r=>{const city=r.city;if(!city||city==='Multiple Locations')return;const wfh=city==='Work From Home';
+  if(t&&r.type!==t)return;if(k==='city'&&wfh)return;if(k==='wfh'&&!wfh)return;
+  const role=r.role.toLowerCase(),kw=wfh?`work from home ${role} ${r.type}`:`${role} ${r.type} in ${city.toLowerCase()}`;
+  const key=kw;const a=m[key]||(m[key]={kw,c:0,type:r.type,role:r.role,city});a.c++});
+ let L=Object.values(m).filter(a=>a.c>1||true).sort((a,b)=>b.c-a.c);if(f)L=L.filter(a=>a.kw.includes(f));
+ $('g1').textContent=L.length.toLocaleString();
+ EXP={name:'role_city_keywords.csv',head:['keyword','openings','type','role','location'],rows:L.map(a=>[a.kw,a.c,a.type,a.role,a.city])};
+ $('gb').innerHTML=L.slice(0,glim).map((a,i)=>`<tr><td class="n">${i+1}</td><td>${esc(a.kw)}</td><td class="n">${a.c}</td><td>${a.type}</td><td>${esc(a.role)}</td><td>${esc(a.city)}</td></tr>`).join('');
+ $('gmore').style.display=L.length>glim?'':'none'}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function csv(){let rows=cur==='ex'?ROWS.filter(r=>!win()||r.ts>NOW-win()):VIEW;const h=['role','company','city','type','part_time','lastmod','url'];
+function csv(){if((cur==='leads'||cur==='gaps')&&EXP){dl(EXP.name,EXP.head,EXP.rows);return}let rows=cur==='ex'?ROWS.filter(r=>!win()||r.ts>NOW-win()):VIEW;const h=['role','company','city','type','part_time','lastmod','url'];
  const l=[h.join(',')].concat(rows.map(r=>h.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(',')));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='internshala_listings.csv';a.click()}
 addEventListener('resize',()=>{if(cur==='ex'&&evw==='map')map()});
