@@ -33,7 +33,7 @@ a{color:#2563eb;text-decoration:none}
 <script>
 let ALL=[],VIEW=[],charts=[];
 fetch('data/internshala.json').then(r=>r.json()).then(d=>{ALL=d.rows;document.getElementById('meta').textContent='Data as of '+d.generated.slice(0,16).replace('T',' ')+' UTC · '+d.count.toLocaleString()+' URLs from Internshala sitemaps';['type','days','q'].forEach(i=>document.getElementById(i).addEventListener('input',run));run()}).catch(()=>{document.getElementById('meta').textContent='data/internshala.json not found. Run the "Internshala sitemap sync" GitHub Action first.'});
-function top(f,n){const m={};VIEW.forEach(r=>{const k=r[f];if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function topN(f,n){const m={};VIEW.forEach(r=>{const k=r[f];if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function run(){
  const t=document.getElementById('type').value,d=+document.getElementById('days').value,q=document.getElementById('q').value.toLowerCase();
  const cut=d?Date.now()-d*864e5:0;
@@ -42,7 +42,7 @@ function run(){
  k1.textContent=VIEW.length.toLocaleString();k2.textContent=new Set(VIEW.map(r=>r.company)).size.toLocaleString();k3.textContent=new Set(VIEW.map(r=>r.city)).size.toLocaleString();
  k4.textContent=VIEW.length?Math.round(VIEW.filter(r=>r.part_time).length/VIEW.length*100)+'%':'0%';
  charts.forEach(c=>c.destroy());charts=[];
- [['ch1','city','Top cities'],['ch2','role','Top roles'],['ch3','company','Top companies']].forEach(([id,f,l])=>{const x=top(f,10);charts.push(new Chart(document.getElementById(id),{type:'bar',data:{labels:x.map(a=>a[0]),datasets:[{label:l,data:x.map(a=>a[1]),backgroundColor:'#2563eb'}]},options:{indexAxis:'y',plugins:{legend:{display:true}}}}))});
+ [['ch1','city','Top cities'],['ch2','role','Top roles'],['ch3','company','Top companies']].forEach(([id,f,l])=>{const x=topN(f,10);charts.push(new Chart(document.getElementById(id),{type:'bar',data:{labels:x.map(a=>a[0]),datasets:[{label:l,data:x.map(a=>a[1]),backgroundColor:'#2563eb'}]},options:{indexAxis:'y',plugins:{legend:{display:true}}}}))});
  tb.innerHTML=VIEW.slice(0,500).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${r.lastmod.slice(0,10)}</td><td><a href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
 }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
