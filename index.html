@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internshala Listings Intel</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f8fafc;color:#111827}
+.w{max-width:1200px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:#6b7280;margin-bottom:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+select,input,button{padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;background:#fff}
+button{cursor:pointer;background:#2563eb;color:#fff;border:0}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.c{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
+.c b{display:block;font-size:22px;color:#2563eb}.c span{font-size:11px;color:#6b7280;text-transform:uppercase}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#f1f5f9;cursor:pointer}
+a{color:#2563eb;text-decoration:none}
+@media(max-width:800px){.k{grid-template-columns:repeat(2,1fr)}.g{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<h1>Internshala Listings Intel</h1>
+<div class="sub" id="meta">Loading data/internshala.json ...  (source: Internshala public sitemaps only)</div>
+<div class="bar">
+<select id="type"><option value="">All types</option><option value="internship">Internships</option><option value="job">Jobs</option></select>
+<select id="days"><option value="0">All time</option><option value="1">Last 24h</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+<input id="q" placeholder="Search role / company / city" style="min-width:240px">
+<button onclick="csv()">Export CSV</button>
+<a href="https://mayanktyagi20290.github.io/gsc-dashboard/" style="padding:7px 10px">← GSC Dashboard</a></div>
+<div class="k"><div class="c"><b id="k1">-</b><span>Listings</span></div><div class="c"><b id="k2">-</b><span>Companies</span></div><div class="c"><b id="k3">-</b><span>Cities</span></div><div class="c"><b id="k4">-</b><span>Part-time %</span></div></div>
+<div class="g"><div class="c"><canvas id="ch1"></canvas></div><div class="c"><canvas id="ch2"></canvas></div><div class="c"><canvas id="ch3"></canvas></div></div>
+<table><thead><tr><th>Role</th><th>Company</th><th>City</th><th>Type</th><th>Updated</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+<script>
+let ALL=[],VIEW=[],charts=[];
+fetch('data/internshala.json').then(r=>r.json()).then(d=>{ALL=d.rows;document.getElementById('meta').textContent='Data as of '+d.generated.slice(0,16).replace('T',' ')+' UTC · '+d.count.toLocaleString()+' URLs from Internshala sitemaps';['type','days','q'].forEach(i=>document.getElementById(i).addEventListener('input',run));run()}).catch(()=>{document.getElementById('meta').textContent='data/internshala.json not found. Run the "Internshala sitemap sync" GitHub Action first.'});
+function top(f,n){const m={};VIEW.forEach(r=>{const k=r[f];if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function run(){
+ const t=document.getElementById('type').value,d=+document.getElementById('days').value,q=document.getElementById('q').value.toLowerCase();
+ const cut=d?Date.now()-d*864e5:0;
+ VIEW=ALL.filter(r=>(!t||r.type===t)&&(!cut||new Date(r.lastmod)>=cut)&&(!q||(r.role+' '+r.company+' '+r.city).toLowerCase().includes(q)));
+ VIEW.sort((a,b)=>b.lastmod.localeCompare(a.lastmod));
+ k1.textContent=VIEW.length.toLocaleString();k2.textContent=new Set(VIEW.map(r=>r.company)).size.toLocaleString();k3.textContent=new Set(VIEW.map(r=>r.city)).size.toLocaleString();
+ k4.textContent=VIEW.length?Math.round(VIEW.filter(r=>r.part_time).length/VIEW.length*100)+'%':'0%';
+ charts.forEach(c=>c.destroy());charts=[];
+ [['ch1','city','Top cities'],['ch2','role','Top roles'],['ch3','company','Top companies']].forEach(([id,f,l])=>{const x=top(f,10);charts.push(new Chart(document.getElementById(id),{type:'bar',data:{labels:x.map(a=>a[0]),datasets:[{label:l,data:x.map(a=>a[1]),backgroundColor:'#2563eb'}]},options:{indexAxis:'y',plugins:{legend:{display:true}}}}))});
+ tb.innerHTML=VIEW.slice(0,500).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${r.lastmod.slice(0,10)}</td><td><a href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function csv(){const h=['role','company','city','type','part_time','lastmod','url'];const l=[h.join(',')].concat(VIEW.map(r=>h.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='internshala_listings.csv';a.click()}
+</script></body></html>
