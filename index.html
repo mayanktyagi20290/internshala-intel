@@ -2,27 +2,27 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Internshala Listings Intel</title>
 <style>
-*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#050505;color:#e5e7eb;padding:14px 18px}
-h1{font-size:18px;margin:0 0 2px;color:#fff}.sub{font-size:12px;color:#9ca3af;margin-bottom:12px}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f8fafc;color:#111827;padding:14px 18px}
+h1{font-size:18px;margin:0 0 2px;color:#111827}.sub{font-size:12px;color:#6b7280;margin-bottom:12px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.seg{display:flex;gap:2px;background:#0b0b0b;border:1px solid #1f2937;border-radius:12px;padding:5px}
-.seg button{background:none;border:1px solid transparent;color:#9ca3af;padding:8px 16px;border-radius:9px;font-size:14px;cursor:pointer}
-.seg button.on{background:#0f2a1f;border-color:#14532d;color:#4ade80}
-select,input.s,button.x{background:#0b0b0b;color:#e5e7eb;border:1px solid #1f2937;border-radius:9px;padding:9px 12px;font-size:13px}
+.seg{display:flex;gap:2px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:5px}
+.seg button{background:none;border:1px solid transparent;color:#4b5563;padding:8px 16px;border-radius:9px;font-size:14px;cursor:pointer}
+.seg button.on{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+select,input.s,button.x{background:#fff;color:#111827;border:1px solid #d1d5db;border-radius:9px;padding:9px 12px;font-size:13px}
 button.x{cursor:pointer}input.s{min-width:220px}
-.stats{font-size:13px;color:#d1d5db;margin:4px 0 10px;display:flex;gap:26px}.stats b{font-size:18px;margin-left:6px}
-.up{color:#4ade80}.dn{color:#f87171}
-#map{position:relative;width:100%;height:600px;background:#050505;border-radius:14px;overflow:hidden}
-.t{position:absolute;overflow:hidden;border:1px solid #050505;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;cursor:pointer;padding:4px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.t:hover{outline:2px solid #fff;z-index:2}
+.stats{font-size:13px;color:#374151;margin:4px 0 10px;display:flex;gap:26px}.stats b{font-size:18px;margin-left:6px}
+.up{color:#059669}.dn{color:#dc2626}
+#map{position:relative;width:100%;height:600px;background:#f8fafc;border-radius:14px;overflow:hidden}
+.t{position:absolute;overflow:hidden;border:1px solid #f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;cursor:pointer;padding:4px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.t:hover{outline:2px solid #111827;z-index:2}
 .t .nm{font-weight:700;text-transform:uppercase;line-height:1.1}.t .ct{opacity:.9}.t .pc{font-weight:700}
 .v{display:none}.v.on{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px;background:#0b0b0b;border-radius:12px;overflow:hidden}
-th,td{padding:9px 12px;border-bottom:1px solid #161616;text-align:left}th{background:#111827;color:#9ca3af;font-weight:600}
-td.n,th.n{text-align:right}tr.cl td.k{color:#60a5fa;cursor:pointer}
-a.o{color:#60a5fa;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#f1f5f9;color:#6b7280;font-weight:600}
+td.n,th.n{text-align:right}tr.cl td.k{color:#2563eb;cursor:pointer}
+a.o{color:#2563eb;text-decoration:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.cd{border-radius:12px;padding:14px;color:#fff;cursor:pointer;min-height:104px}.cd:hover{outline:2px solid #fff}
+.cd{border-radius:12px;padding:14px;color:#fff;cursor:pointer;min-height:104px}.cd:hover{outline:2px solid #111827}
 .cd .nm{font-weight:700;text-transform:uppercase;font-size:13px}.cd .ct{font-size:20px;font-weight:700;margin:6px 0 2px}
 .note{font-size:11px;color:#6b7280;margin:8px 0}
 </style></head><body>
@@ -73,7 +73,7 @@ function show(){
  ['map','table','cards','list'].forEach(x=>$('v-'+x).classList.toggle('on',x===vw));
  if(vw==='map')map();else if(vw==='table')tbl();else if(vw==='cards')cards();else list();
 }
-function col(p){if(p===null||p===undefined)return'#4b5563';const t=Math.min(Math.abs(p)/60,1);
+function col(p){if(p===null||p===undefined)return'#9ca3af';const t=Math.min(Math.abs(p)/60,1);
  const L=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
  const c=p>=0?L([110,231,183],[4,120,87]):L([252,165,165],[220,38,38]);return`rgb(${c})`}
 const fp=p=>p===null?'New':(p>0?'+':'')+p.toFixed(p>=100||p<=-100?0:1)+'%';
