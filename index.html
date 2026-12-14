@@ -3,47 +3,92 @@
 <title>Internshala Listings Intel</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f8fafc;color:#111827}
-.w{max-width:1200px;margin:0 auto;padding:20px}
-h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:#6b7280;margin-bottom:16px}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f8fafc;color:#111827;display:flex;min-height:100vh}
+.sb{width:190px;background:#0f172a;color:#cbd5e1;padding:16px 10px;flex-shrink:0}
+.sb h2{font-size:14px;color:#fff;margin:0 0 14px 8px}
+.sb a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:8px;font-size:13px;cursor:pointer;margin-bottom:3px}
+.sb a:hover{background:#1e293b}.sb a.on{background:#2563eb;color:#fff}.sb small{opacity:.7}
+.m{flex:1;padding:20px;min-width:0}
+h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;color:#6b7280;margin-bottom:14px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 select,input,button{padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;background:#fff}
-button{cursor:pointer;background:#2563eb;color:#fff;border:0}
+button{cursor:pointer;background:#2563eb;color:#fff;border:0}button.l{background:#fff;color:#2563eb;border:1px solid #bfdbfe;padding:4px 10px;font-size:12px}
 .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .c{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
-.c b{display:block;font-size:22px;color:#2563eb}.c span{font-size:11px;color:#6b7280;text-transform:uppercase}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.k .c b{display:block;font-size:22px;color:#2563eb}.k .c span{font-size:11px;color:#6b7280;text-transform:uppercase}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600}
+.cv{position:relative;height:330px}
 table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:12px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#f1f5f9;cursor:pointer}
-a{color:#2563eb;text-decoration:none}
-@media(max-width:800px){.k{grid-template-columns:repeat(2,1fr)}.g{grid-template-columns:1fr}}
-</style></head><body><div class="w">
+th,td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left}th{background:#f1f5f9}
+td.n,th.n{text-align:right}tr.cl td:nth-child(2){color:#2563eb;cursor:pointer}
+a.o{color:#2563eb;text-decoration:none}.v{display:none}.v.on{display:block}
+.note{font-size:11px;color:#6b7280;margin:6px 0 10px}
+@media(max-width:900px){.g{grid-template-columns:1fr}.k{grid-template-columns:repeat(2,1fr)}.sb{width:140px}}
+</style></head><body>
+<div class="sb"><h2>Internshala Intel</h2>
+<a data-v="ov" class="on">Overview</a><a data-v="tbl">Listings table <small id="n0"></small></a>
+<a data-v="city">All cities <small id="n1"></small></a><a data-v="role">All roles <small id="n2"></small></a><a data-v="company">All companies <small id="n3"></small></a></div>
+<div class="m">
 <h1>Internshala Listings Intel</h1>
-<div class="sub" id="meta">Loading data/internshala.json ...  (source: Internshala public sitemaps only)</div>
+<div class="sub" id="meta">Loading...</div>
 <div class="bar">
 <select id="type"><option value="">All types</option><option value="internship">Internships</option><option value="job">Jobs</option></select>
 <select id="days"><option value="0">All time</option><option value="1">Last 24h</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
 <input id="q" placeholder="Search role / company / city" style="min-width:240px">
-<button onclick="csv()">Export CSV</button>
-<a href="https://mayanktyagi20290.github.io/gsc-dashboard/" style="padding:7px 10px">← GSC Dashboard</a></div>
-<div class="k"><div class="c"><b id="k1">-</b><span>Listings</span></div><div class="c"><b id="k2">-</b><span>Companies</span></div><div class="c"><b id="k3">-</b><span>Cities</span></div><div class="c"><b id="k4">-</b><span>Part-time %</span></div></div>
-<div class="g"><div class="c"><canvas id="ch1"></canvas></div><div class="c"><canvas id="ch2"></canvas></div><div class="c"><canvas id="ch3"></canvas></div></div>
+<button onclick="csv()">Export CSV</button></div>
+
+<div class="v on" id="v-ov">
+<div class="k"><div class="c"><b id="k1">-</b><span>Openings (listings)</span></div><div class="c"><b id="k2">-</b><span>Companies</span></div><div class="c"><b id="k3">-</b><span>Cities</span></div><div class="c"><b id="k4">-</b><span>Part-time %</span></div></div>
+<div class="g">
+<div class="c"><div class="ch">Top cities <button class="l" onclick="go('city')">More →</button></div><div class="cv"><canvas id="ch1"></canvas></div></div>
+<div class="c"><div class="ch">Top roles <button class="l" onclick="go('role')">More →</button></div><div class="cv"><canvas id="ch2"></canvas></div></div>
+<div class="c"><div class="ch">Top companies <button class="l" onclick="go('company')">More →</button></div><div class="cv"><canvas id="ch3"></canvas></div></div>
+</div></div>
+
+<div class="v" id="v-tbl"><div class="note" id="tnote"></div>
 <table><thead><tr><th>Role</th><th>Company</th><th>City</th><th>Type</th><th>Updated</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table>
+<p><button id="more" onclick="lim+=500;table()">Load 500 more</button></p></div>
+
+<div class="v" id="v-rank"><div class="ch"><span id="rt"></span><input id="rq" placeholder="Search in this list" oninput="rank()"></div>
+<div class="note">Openings = number of listings on Internshala (vacancy count per listing is not in the sitemap). Click a name to see its listings.</div>
+<table><thead><tr><th class="n" style="width:50px">#</th><th id="rh">Name</th><th class="n">Openings</th><th class="n">Share</th></tr></thead><tbody id="rb"></tbody></table></div>
 </div>
 <script>
-let ALL=[],VIEW=[],charts=[];
-fetch('data/internshala.json').then(r=>r.json()).then(d=>{ALL=d.rows;document.getElementById('meta').textContent='Data as of '+d.generated.slice(0,16).replace('T',' ')+' UTC · '+d.count.toLocaleString()+' URLs from Internshala sitemaps';['type','days','q'].forEach(i=>document.getElementById(i).addEventListener('input',run));run()}).catch(()=>{document.getElementById('meta').textContent='data/internshala.json not found. Run the "Internshala sitemap sync" GitHub Action first.'});
-function topN(f,n){const m={};VIEW.forEach(r=>{const k=r[f];if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+let ALL=[],VIEW=[],charts=[],cur='ov',lim=500;
+const F={city:'city',role:'role',company:'company'},T={city:'Cities',role:'Roles',company:'Companies'};
+fetch('data/internshala.json').then(r=>r.json()).then(d=>{ALL=d.rows;meta.textContent='Data as of '+d.generated.slice(0,16).replace('T',' ')+' UTC · '+d.count.toLocaleString()+' listings from Internshala sitemaps';
+['type','days','q'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{lim=500;run()}));
+document.querySelectorAll('.sb a').forEach(a=>a.onclick=()=>go(a.dataset.v));run()}).catch(()=>{meta.textContent='data/internshala.json not found. Run the "Internshala sitemap sync" Action first.'});
+function go(v){cur=v;document.querySelectorAll('.sb a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ ['ov','tbl','rank'].forEach(x=>document.getElementById('v-'+x).classList.remove('on'));
+ document.getElementById('v-'+(F[v]?'rank':v)).classList.add('on');if(F[v]){rq.value='';rank()}scrollTo(0,0)}
+function counts(f){const m={};VIEW.forEach(r=>{const k=r[f]||'(unknown)';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function run(){
- const t=document.getElementById('type').value,d=+document.getElementById('days').value,q=document.getElementById('q').value.toLowerCase();
- const cut=d?Date.now()-d*864e5:0;
- VIEW=ALL.filter(r=>(!t||r.type===t)&&(!cut||new Date(r.lastmod)>=cut)&&(!q||(r.role+' '+r.company+' '+r.city).toLowerCase().includes(q)));
+ const t=type.value,d=+days.value,s=q.value.toLowerCase(),cut=d?Date.now()-d*864e5:0;
+ VIEW=ALL.filter(r=>(!t||r.type===t)&&(!cut||new Date(r.lastmod)>=cut)&&(!s||(r.role+' '+r.company+' '+r.city).toLowerCase().includes(s)));
  VIEW.sort((a,b)=>b.lastmod.localeCompare(a.lastmod));
- k1.textContent=VIEW.length.toLocaleString();k2.textContent=new Set(VIEW.map(r=>r.company)).size.toLocaleString();k3.textContent=new Set(VIEW.map(r=>r.city)).size.toLocaleString();
+ const nc=counts('city').length,nr=counts('role').length,nm=counts('company').length;
+ k1.textContent=VIEW.length.toLocaleString();k2.textContent=nm.toLocaleString();k3.textContent=nc.toLocaleString();
  k4.textContent=VIEW.length?Math.round(VIEW.filter(r=>r.part_time).length/VIEW.length*100)+'%':'0%';
+ n0.textContent=VIEW.length.toLocaleString();n1.textContent=nc;n2.textContent=nr;n3.textContent=nm;
  charts.forEach(c=>c.destroy());charts=[];
- [['ch1','city','Top cities'],['ch2','role','Top roles'],['ch3','company','Top companies']].forEach(([id,f,l])=>{const x=topN(f,10);charts.push(new Chart(document.getElementById(id),{type:'bar',data:{labels:x.map(a=>a[0]),datasets:[{label:l,data:x.map(a=>a[1]),backgroundColor:'#2563eb'}]},options:{indexAxis:'y',plugins:{legend:{display:true}}}}))});
- tb.innerHTML=VIEW.slice(0,500).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${r.lastmod.slice(0,10)}</td><td><a href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
+ [['ch1','city'],['ch2','role'],['ch3','company']].forEach(([id,f])=>{const x=counts(f).slice(0,10);
+  charts.push(new Chart(document.getElementById(id),{type:'bar',data:{labels:x.map(a=>a[0]),datasets:[{label:'Openings',data:x.map(a=>a[1]),backgroundColor:'#2563eb'}]},
+  options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{autoSkip:false,font:{size:10},callback:function(v){const l=this.getLabelForValue(v);return l.length>26?l.slice(0,25)+'…':l}}}}}}))});
+ table();if(F[cur])rank();
+}
+function table(){
+ tnote.textContent='Showing '+Math.min(lim,VIEW.length).toLocaleString()+' of '+VIEW.length.toLocaleString()+' openings';
+ tb.innerHTML=VIEW.slice(0,lim).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${r.lastmod.slice(0,10)}</td><td><a class="o" href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
+ more.style.display=VIEW.length>lim?'':'none';
+}
+function rank(){
+ const f=F[cur];if(!f)return;const s=rq.value.toLowerCase();
+ const all=counts(f),tot=VIEW.length||1,list=all.filter(a=>!s||a[0].toLowerCase().includes(s));
+ rt.textContent=T[cur]+' by openings ('+list.length.toLocaleString()+')';rh.textContent=T[cur].slice(0,-1).replace('ie','y');
+ rb.innerHTML=list.slice(0,1000).map((a,i)=>`<tr class="cl"><td class="n">${i+1}</td><td data-k="${esc(a[0])}">${esc(a[0])}</td><td class="n">${a[1].toLocaleString()}</td><td class="n">${(a[1]/tot*100).toFixed(1)}%</td></tr>`).join('');
+ rb.querySelectorAll('td[data-k]').forEach(td=>td.onclick=()=>{q.value=td.dataset.k==='(unknown)'?'':td.dataset.k;lim=500;run();go('tbl')});
 }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function csv(){const h=['role','company','city','type','part_time','lastmod','url'];const l=[h.join(',')].concat(VIEW.map(r=>h.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='internshala_listings.csv';a.click()}
