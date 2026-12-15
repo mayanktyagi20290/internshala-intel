@@ -1,6 +1,5 @@
 name: Internshala sitemap sync
 on:
-  schedule: [{cron: "30 1 * * *"}]
   workflow_dispatch:
 permissions:
   contents: write
