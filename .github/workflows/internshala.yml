@@ -16,4 +16,4 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add data/internshala.json
-          git diff --cached --quiet || (git commit -m "Update Internshala sitemap data" && git push)
+          git diff --cached --quiet || (git commit -m "Update Internshala sitemap data" && git pull --rebase -q && git push)
