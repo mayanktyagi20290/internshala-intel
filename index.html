@@ -65,7 +65,7 @@ td.n,th.n{text-align:right}tr.cl td.k{color:#2563eb;cursor:pointer}a.o{color:#25
 <p><button class="x" id="more" onclick="lim+=500;table()">Load 500 more</button></p></div>
 
 <div class="v" id="v-leads">
-<div class="row"><div class="seg" id="lw"><button data-w="7">Last 7 days</button><button data-w="3">3 days</button><button data-w="1">24h</button><button data-w="30" class="on">30 days</button></div></div>
+<div class="row"><div class="seg" id="lw"><button data-w="7" class="on">Last 7 days</button><button data-w="3">3 days</button><button data-w="1">24h</button><button data-w="30">30 days</button></div></div>
 <div class="stats"><span>NEW RECRUITERS:<b id="l1">-</b></span><span>THEIR OPENINGS:<b id="l2">-</b></span></div>
 <div class="note">New recruiter = company whose earliest listing in the sitemap was posted in the selected window. The sitemap only shows live listings, so a company with only expired older listings can appear here as new. Use the Google / LinkedIn links to check the company, then pass the lead to the employers team.</div>
 <table><thead><tr><th class="n" style="width:40px">#</th><th>Company</th><th class="n">Openings</th><th>Cities</th><th>Roles</th><th>First listing (IST)</th><th>Check</th></tr></thead><tbody id="lb"></tbody></table>
@@ -175,7 +175,7 @@ function elist(){const R=win();let rows=ROWS;if(R)rows=rows.filter(r=>r.ts>NOW-R
  $('etnote').textContent='Showing '+Math.min(elim,rows.length).toLocaleString()+' of '+rows.length.toLocaleString()+' openings in the selected period';
  $('etb').innerHTML=rows.slice(0,elim).map(r=>`<tr><td>${esc(r.role)}${r.part_time?' <small>(part-time)</small>':''}</td><td>${esc(r.company)}</td><td>${esc(r.city)}</td><td>${r.type}</td><td>${new Date(r.ts).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})}</td><td><a class="o" href="${esc(r.url)}" target="_blank" rel="nofollow noopener">open</a></td></tr>`).join('');
  $('emore').style.display=rows.length>elim?'':'none'}
-let llim=100,glim=200,lwin=30,EXP=null;
+let llim=100,glim=200,lwin=7,EXP=null;
 const IST=t=>new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
 function dl(name,head,rows){const l=[head.join(',')].concat(rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download=name;a.click()}
 function topk(m,n){return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n).map(a=>a[0])}
